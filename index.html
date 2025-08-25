@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colegio San Martín - Excelencia Educativa</title>
+    <meta name="description"
+        content="Institución educativa de excelencia comprometida con la formación integral de nuestros estudiantes">
+    <meta name="keywords" content="colegio, educación, primaria, secundaria, bachillerato">
+
+    <link rel="icon" type="image/png" href="assets/img/logo.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* Custom Styles */
+        :root {
+            --primary-color: #1e40af;
+            --secondary-color: #3b82f6;
+            --accent-color: #f59e0b;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f8fafc;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        }
+
+        .hero-overlay {
+            background: linear-gradient(rgba(30, 64, 175, 0.8), rgba(59, 130, 246, 0.8));
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        }
+
+        .navbar-scroll {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        /* Custom Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        /* Slider Styles */
+        .slider-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slider-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .slider-item {
+            flex: 0 0 100%;
+        }
+    </style>
+</head>
+
+<body class="bg-white">
+    <!-- Navigation -->
+    <nav id="navbar"
+        class="fixed w-full top-0 z-50 transition-all duration-300 bg-white/60 backdrop-blur-lg shadow-lg bg-white">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="flex items-center justify-between h-16 lg:h-20">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 lg:w-12 lg:h-12 bg-blue-600 rounded-full flex items-center justify-center">
+                        <img src="assets/img/logo.png" alt="Colegio San Martín">
+                    </div>
+                    <div>
+                        <h1 class="text-lg lg:text-xl font-bold text-gray-800">Colegio San Martín</h1>
+                        <p class="text-xs text-gray-600 hidden lg:block">Institución Educativa</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#inicio" class="text-gray-700 hover:text-blue-600 transition-colors font-medium">Inicio</a>
+                    <a href="#nosotros"
+                        class="text-gray-700 hover:text-blue-600 transition-colors font-medium">Nosotros</a>
+                    <a href="#programas"
+                        class="text-gray-700 hover:text-blue-600 transition-colors font-medium">Programas</a>
+                    <a href="#galeria"
+                        class="text-gray-700 hover:text-blue-600 transition-colors font-medium">Galería</a>
+                    <a href="#testimonios"
+                        class="text-gray-700 hover:text-blue-600 transition-colors font-medium">Testimonios</a>
+                    <a href="#contacto"
+                        class="text-gray-700 hover:text-blue-600 transition-colors font-medium">Contacto</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button" class="lg:hidden text-gray-700 hover:text-blue-600 transition-colors">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="lg:hidden bg-white border-t hidden">
+            <div class="container mx-auto px-4 py-4">
+                <a href="#inicio" class="block py-2 text-gray-700 hover:text-blue-600 transition-colors">Inicio</a>
+                <a href="#nosotros" class="block py-2 text-gray-700 hover:text-blue-600 transition-colors">Nosotros</a>
+                <a href="#programas"
+                    class="block py-2 text-gray-700 hover:text-blue-600 transition-colors">Programas</a>
+                <a href="#galeria" class="block py-2 text-gray-700 hover:text-blue-600 transition-colors">Galería</a>
+                <a href="#testimonios"
+                    class="block py-2 text-gray-700 hover:text-blue-600 transition-colors">Testimonios</a>
+                <a href="#contacto" class="block py-2 text-gray-700 hover:text-blue-600 transition-colors">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative min-h-screen flex items-center justify-center">
+        <!-- Background Slider -->
+        <div class="absolute inset-0 slider-container">
+            <div id="hero-slider" class="slider-track h-full">
+                <div class="slider-item relative">
+                    <div class="absolute inset-0 bg-gradient-to-r from-gray-800/60 to-gray-800/60 z-10"></div>
+                    <div class="w-full h-full bg-cover bg-center"
+                        style="background-image: url('assets/img/slider/slider-1.jpeg')">
+                    </div>
+                </div>
+                <div class="slider-item relative">
+                    <div class="absolute inset-0 bg-gradient-to-r from-gray-800/60 to-gray-800/60 z-10"></div>
+                    <div class="w-full h-full bg-cover bg-center"
+                        style="background-image: url('assets/img/slider/slider-2.jpeg')">
+                    </div>
+                </div>
+                <div class="slider-item relative">
+                    <div class="absolute inset-0 bg-gradient-to-r from-gray-800/60 to-gray-800/60 z-10"></div>
+                    <div class="w-full h-full bg-cover bg-center"
+                        style="background-image: url('assets/img/slider/slider-3.jpg')">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-20 text-center text-white px-4 lg:px-8" data-aos="fade-up">
+            <h1 class="text-4xl lg:text-6xl font-display font-bold mb-6">
+                Formando el Futuro<br>
+                <span class="text-yellow-400">con Excelencia</span>
+            </h1>
+            <p class="text-xl lg:text-2xl mb-8 text-gray-200 max-w-3xl mx-auto">
+                Una institución comprometida con la formación integral de nuestros estudiantes,
+                preparándolos para los desafíos del mañana.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#nosotros" class="btn-primary text-white px-8 py-4 rounded-full font-semibold text-lg">
+                    <i class="fas fa-book mr-2"></i>
+                    Conoce Más
+                </a>
+                <a href="#contacto"
+                    class="border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-blue-600 transition-all">
+                    <i class="fas fa-phone mr-2"></i>
+                    Contactanos
+                </a>
+            </div>
+        </div>
+
+        <!-- Hero Navigation -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20">
+            <div class="flex space-x-3">
+                <button class="hero-nav-btn w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-colors"
+                    data-slide="0"></button>
+                <button class="hero-nav-btn w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-colors"
+                    data-slide="1"></button>
+                <button class="hero-nav-btn w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-colors"
+                    data-slide="2"></button>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 right-8 z-20 animate-bounce">
+            <i class="fas fa-chevron-down text-white text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="nosotros" class="py-20 lg:py-32 bg-gray-50">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl lg:text-5xl font-display font-bold text-gray-800 mb-6">
+                    Acerca de Nosotros
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Con más de 50 años de experiencia, somos una institución líder en educación
+                    comprometida con la excelencia académica y la formación integral.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div data-aos="fade-right">
+                    <img src="assets/img/about/about.avif" alt="Instalaciones del colegio"
+                        class="rounded-2xl shadow-2xl">
+                </div>
+
+                <div data-aos="fade-left">
+                    <div class="space-y-8">
+                        <div>
+                            <h3 class="text-2xl font-display font-semibold text-gray-800 mb-4">Nuestra Misión</h3>
+                            <p class="text-gray-600 text-lg leading-relaxed">
+                                Formar ciudadanos íntegros, críticos y comprometidos con su entorno,
+                                brindando una educación de calidad que potencie el desarrollo de
+                                competencias académicas, sociales y humanas.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h3 class="text-2xl font-display font-semibold text-gray-800 mb-4">Nuestra Visión</h3>
+                            <p class="text-gray-600 text-lg leading-relaxed">
+                                Ser reconocidos como una institución educativa líder, innovadora y
+                                transformadora, que contribuya significativamente al desarrollo
+                                social y académico de nuestra comunidad.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-6 mt-12">
+                            <div class="text-center">
+                                <div class="text-4xl font-bold text-blue-600 mb-2">50+</div>
+                                <div class="text-gray-600">Años de Experiencia</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-4xl font-bold text-blue-600 mb-2">2500+</div>
+                                <div class="text-gray-600">Estudiantes Graduados</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programas" class="py-20 lg:py-32 bg-white">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl lg:text-5xl font-display font-bold text-gray-800 mb-6">
+                    Nuestros Programas
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Ofrecemos una educación integral desde preescolar hasta bachillerato,
+                    adaptada a cada etapa del desarrollo de nuestros estudiantes.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Preescolar -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 card-hover" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-child text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-display font-semibold text-gray-800">Preescolar</h3>
+                        <p class="text-gray-600 mt-2">3 a 5 años</p>
+                    </div>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Desarrollamos las habilidades básicas y la creatividad de los más pequeños
+                        a través del juego y actividades lúdicas.
+                    </p>
+                    <ul class="text-gray-600 space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Desarrollo psicomotor
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Estimulación temprana
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Socialización
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Primaria -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 card-hover" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-book-open text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-display font-semibold text-gray-800">Primaria</h3>
+                        <p class="text-gray-600 mt-2">6 a 11 años</p>
+                    </div>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Formamos las bases sólidas del conocimiento y fortalecemos los valores
+                        fundamentales para el desarrollo integral.
+                    </p>
+                    <ul class="text-gray-600 space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Competencias básicas
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Pensamiento crítico
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Valores ciudadanos
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Secundaria -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 card-hover" data-aos="fade-up" data-aos-delay="300">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-microscope text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-display font-semibold text-gray-800">Secundaria</h3>
+                        <p class="text-gray-600 mt-2">12 a 16 años</p>
+                    </div>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Profundizamos en las áreas del conocimiento y desarrollamos habilidades
+                        para la investigación y el pensamiento científico.
+                    </p>
+                    <ul class="text-gray-600 space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Investigación científica
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Proyectos colaborativos
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Orientación vocacional
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="galeria" class="py-20 lg:py-32 bg-gray-50">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl lg:text-5xl font-display font-bold text-gray-800 mb-6">
+                    Nuestra Galería
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Descubre nuestras modernas instalaciones, eventos especiales y la vida
+                    académica que caracteriza a nuestra institución.
+                </p>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <div class="col-span-2 row-span-2" data-aos="zoom-in">
+                    <img src="assets/img/gallery/gallery-1.avif" alt="Biblioteca"
+                        class="w-full h-full object-cover rounded-2xl cursor-pointer hover:opacity-90 transition-opacity gallery-item">
+                </div>
+                <div data-aos="zoom-in" data-aos-delay="100">
+                    <img src="assets/img/gallery/gallery-2.avif" alt="Laboratorio"
+                        class="w-full h-48 lg:h-64 object-cover rounded-2xl cursor-pointer hover:opacity-90 transition-opacity gallery-item">
+                </div>
+                <div data-aos="zoom-in" data-aos-delay="200">
+                    <img src="assets/img/gallery/gallery-3.avif" alt="Deportes"
+                        class="w-full h-48 lg:h-64 object-cover rounded-2xl cursor-pointer hover:opacity-90 transition-opacity gallery-item">
+                </div>
+                <div data-aos="zoom-in" data-aos-delay="300">
+                    <img src="assets/img/gallery/gallery-4.avif" alt="Aulas"
+                        class="w-full h-48 lg:h-64 object-cover rounded-2xl cursor-pointer hover:opacity-90 transition-opacity gallery-item">
+                </div>
+                <div data-aos="zoom-in" data-aos-delay="400">
+                    <img src="assets/img/gallery/gallery-5.avif" alt="Evento académico"
+                        class="w-full h-48 lg:h-64 object-cover rounded-2xl cursor-pointer hover:opacity-90 transition-opacity gallery-item">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonios" class="py-20 lg:py-32 bg-white">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl lg:text-5xl font-display font-bold text-gray-800 mb-6">
+                    Lo Que Dicen de Nosotros
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Conoce las experiencias y testimonios de nuestra comunidad educativa.
+                </p>
+            </div>
+
+            <!-- Testimonials Slider -->
+            <div class="relative max-w-4xl mx-auto">
+                <div class="slider-container">
+                    <div id="testimonials-slider" class="slider-track">
+                        <!-- Testimonial 1 -->
+                        <div class="slider-item px-4">
+                            <div class="bg-white rounded-2xl shadow-lg p-8 text-center">
+                                <div class="mb-6">
+                                    <img src="assets/img/testimonial/testimonial-1.jpg" alt="Testimonio"
+                                        class="w-20 h-20 rounded-full mx-auto mb-4 object-cover">
+                                    <div class="flex justify-center text-yellow-500 mb-4">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                                <blockquote class="text-gray-600 text-lg italic mb-6 leading-relaxed">
+                                    "La formación integral que recibió mi hija en el colegio ha sido
+                                    excepcional. Los valores y conocimientos que adquirió la han
+                                    preparado perfectamente para la universidad."
+                                </blockquote>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">María González</h4>
+                                    <p class="text-gray-500">Madre de Familia</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 2 -->
+                        <div class="slider-item px-4">
+                            <div class="bg-white rounded-2xl shadow-lg p-8 text-center">
+                                <div class="mb-6">
+                                    <img src="assets/img/testimonial/testimonial-2.avif" alt="Testimonio"
+                                        class="w-20 h-20 rounded-full mx-auto mb-4 object-cover">
+                                    <div class="flex justify-center text-yellow-500 mb-4">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                                <blockquote class="text-gray-600 text-lg italic mb-6 leading-relaxed">
+                                    "Como exalumno puedo decir que los años en el colegio fueron
+                                    fundamentales para mi crecimiento personal y profesional.
+                                    Excelente nivel académico y humano."
+                                </blockquote>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Carlos Ramírez</h4>
+                                    <p class="text-gray-500">Exalumno - Ingeniero</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 3 -->
+                        <div class="slider-item px-4">
+                            <div class="bg-white rounded-2xl shadow-lg p-8 text-center">
+                                <div class="mb-6">
+                                    <img src="assets/img/testimonial/testimonial-3.jpeg" alt="Testimonio"
+                                        class="w-20 h-20 rounded-full mx-auto mb-4 object-cover">
+                                    <div class="flex justify-center text-yellow-500 mb-4">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                                <blockquote class="text-gray-600 text-lg italic mb-6 leading-relaxed">
+                                    "Mis tres hijos han estudiado aquí y todos han tenido una experiencia
+                                    extraordinaria. Los profesores son excepcionales y el ambiente
+                                    familiar hace que los niños se sientan seguros y motivados."
+                                </blockquote>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Ana López</h4>
+                                    <p class="text-gray-500">Madre de Familia</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slider Navigation -->
+                <button id="prev-testimonial"
+                    class="absolute left-0 top-1/2 transform -translate-y-1/2 -translate-x-4 bg-blue-600 text-white w-12 h-12 rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button id="next-testimonial"
+                    class="absolute right-0 top-1/2 transform -translate-y-1/2 translate-x-4 bg-blue-600 text-white w-12 h-12 rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+
+                <!-- Dots Navigation -->
+                <div class="flex justify-center mt-8 space-x-3">
+                    <button
+                        class="testimonial-nav-btn w-3 h-3 rounded-full bg-gray-300 hover:bg-blue-600 transition-colors"
+                        data-slide="0"></button>
+                    <button
+                        class="testimonial-nav-btn w-3 h-3 rounded-full bg-gray-300 hover:bg-blue-600 transition-colors"
+                        data-slide="1"></button>
+                    <button
+                        class="testimonial-nav-btn w-3 h-3 rounded-full bg-gray-300 hover:bg-blue-600 transition-colors"
+                        data-slide="2"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="py-20 lg:py-32 bg-gray-50">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl lg:text-5xl font-display font-bold text-gray-800 mb-6">
+                    Contáctanos
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    ¿Tienes preguntas?
+                    Estamos aquí para ayudarte.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Contact Information -->
+                <div>
+                    <div class="space-y-8">
+                        <div class="flex items-start space-x-4">
+                            <div
+                                class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-gray-800 mb-2">Dirección</h3>
+                                <p class="text-gray-600">Calle 45 #23-67, Sector Norte<br>Bucaramanga, Santander</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div
+                                class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-phone text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-gray-800 mb-2">Teléfono</h3>
+                                <p class="text-gray-600">(607) 634-5678<br>(607) 634-5679</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div
+                                class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-envelope text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-gray-800 mb-2">Email</h3>
+                                <p class="text-gray-600">
+                                    info@colegiosanmartin.edu.co<br>admisiones@colegiosanmartin.edu.co</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div
+                                class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-clock text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-gray-800 mb-2">Horarios</h3>
+                                <p class="text-gray-600">Lunes a Viernes: 7:00 AM - 3:00 PM<br>Oficina Administrativa:
+                                    7:00 AM - 5:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div data-aos="fade-left">
+                    <!-- Map -->
+                    <div class="bg-gray-200 rounded-2xl flex items-center justify-center" style="height: 300px;">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15837.324209835966!2d-73.11863856886686!3d7.087568323406426!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e683f9a260e5967%3A0x5afdba2e1cad99bc!2sSAN%20MARTIN!5e0!3m2!1ses-419!2sco!4v1756163504151!5m2!1ses-419!2sco"
+                            class="w-full h-full rounded-2xl" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                    <!-- Social Media -->
+                    <div class="pt-8">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Síguenos</h3>
+                        <div class="flex space-x-4">
+                            <a href="#"
+                                class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#"
+                                class="w-12 h-12 bg-pink-600 text-white rounded-full flex items-center justify-center hover:bg-pink-700 transition-colors">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#"
+                                class="w-12 h-12 bg-blue-400 text-white rounded-full flex items-center justify-center hover:bg-blue-500 transition-colors">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#"
+                                class="w-12 h-12 bg-red-600 text-white rounded-full flex items-center justify-center hover:bg-red-700 transition-colors">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                <!-- Logo and Description -->
+                <div class="lg:col-span-2">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center">
+                            <img src="assets/img/logo.png" alt="Colegio San Martín">
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">Colegio San Martín</h3>
+                            <p class="text-gray-400">Excelencia Educativa</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed max-w-md">
+                        Formando ciudadanos íntegros y líderes del mañana a través de una
+                        educación de calidad, valores sólidos y compromiso social.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="text-center">
+                    <h4 class="text-lg font-semibold mb-6">Enlaces Rápidos</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#inicio" class="text-gray-300 hover:text-white transition-colors">Inicio</a></li>
+                        <li><a href="#nosotros" class="text-gray-300 hover:text-white transition-colors">Nosotros</a>
+                        </li>
+                        <li><a href="#programas" class="text-gray-300 hover:text-white transition-colors">Programas</a>
+                        </li>
+                        <li><a href="#galeria" class="text-gray-300 hover:text-white transition-colors">Galería</a></li>
+                        <li><a href="#contacto" class="text-gray-300 hover:text-white transition-colors">Contacto</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Footer -->
+            <div class="border-t border-gray-800 pt-8">
+                <div class="flex flex-col md:flex-row justify-center items-center">
+                    <p class="text-gray-400 text-sm mb-4 md:mb-0">
+                        © 2025 Colegio San Martín. Todos los derechos reservados.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top"
+        class="fixed bottom-8 right-8 bg-blue-600 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:bg-blue-700 transition-all transform translate-y-16 opacity-0">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function () {
+            const navbar = document.getElementById('navbar');
+            const backToTop = document.getElementById('back-to-top');
+
+            if (window.scrollY > 100) {
+                navbar.classList.add('navbar-scroll');
+                backToTop.classList.remove('translate-y-16', 'opacity-0');
+                backToTop.classList.add('translate-y-0', 'opacity-100');
+            } else {
+                navbar.classList.remove('navbar-scroll');
+                backToTop.classList.add('translate-y-16', 'opacity-0');
+                backToTop.classList.remove('translate-y-0', 'opacity-100');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', function () {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Hero Slider
+        class Slider {
+            constructor(sliderSelector, navSelector, autoplay = true, interval = 5000) {
+                this.slider = document.querySelector(sliderSelector);
+                this.navButtons = document.querySelectorAll(navSelector);
+                this.currentSlide = 0;
+                this.totalSlides = this.slider.children.length;
+                this.autoplay = autoplay;
+                this.interval = interval;
+                this.autoplayTimer = null;
+
+                this.init();
+            }
+
+            init() {
+                this.updateSlider();
+                this.bindEvents();
+                if (this.autoplay) {
+                    this.startAutoplay();
+                }
+            }
+
+            bindEvents() {
+                this.navButtons.forEach((btn, index) => {
+                    btn.addEventListener('click', () => {
+                        this.goToSlide(index);
+                    });
+                });
+
+                // Pause autoplay on hover
+                if (this.slider.parentElement) {
+                    this.slider.parentElement.addEventListener('mouseenter', () => {
+                        this.stopAutoplay();
+                    });
+
+                    this.slider.parentElement.addEventListener('mouseleave', () => {
+                        if (this.autoplay) {
+                            this.startAutoplay();
+                        }
+                    });
+                }
+            }
+
+            goToSlide(index) {
+                this.currentSlide = index;
+                this.updateSlider();
+                this.updateNavigation();
+                this.resetAutoplay();
+            }
+
+            nextSlide() {
+                this.currentSlide = (this.currentSlide + 1) % this.totalSlides;
+                this.updateSlider();
+                this.updateNavigation();
+            }
+
+            updateSlider() {
+                const translateX = -this.currentSlide * 100;
+                this.slider.style.transform = `translateX(${translateX}%)`;
+            }
+
+            updateNavigation() {
+                this.navButtons.forEach((btn, index) => {
+                    btn.classList.toggle('bg-white', index === this.currentSlide);
+                    btn.classList.toggle('bg-white/50', index !== this.currentSlide);
+                });
+            }
+
+            startAutoplay() {
+                this.autoplayTimer = setInterval(() => {
+                    this.nextSlide();
+                }, this.interval);
+            }
+
+            stopAutoplay() {
+                if (this.autoplayTimer) {
+                    clearInterval(this.autoplayTimer);
+                    this.autoplayTimer = null;
+                }
+            }
+
+            resetAutoplay() {
+                if (this.autoplay) {
+                    this.stopAutoplay();
+                    this.startAutoplay();
+                }
+            }
+        }
+
+        // Initialize Hero Slider
+        const heroSlider = new Slider('#hero-slider', '.hero-nav-btn', true, 5000);
+
+        // Testimonials Slider
+        class TestimonialsSlider {
+            constructor() {
+                this.slider = document.getElementById('testimonials-slider');
+                this.prevBtn = document.getElementById('prev-testimonial');
+                this.nextBtn = document.getElementById('next-testimonial');
+                this.navButtons = document.querySelectorAll('.testimonial-nav-btn');
+                this.currentSlide = 0;
+                this.totalSlides = this.slider.children.length;
+
+                this.init();
+            }
+
+            init() {
+                this.updateSlider();
+                this.bindEvents();
+            }
+
+            bindEvents() {
+                this.prevBtn.addEventListener('click', () => {
+                    this.prevSlide();
+                });
+
+                this.nextBtn.addEventListener('click', () => {
+                    this.nextSlide();
+                });
+
+                this.navButtons.forEach((btn, index) => {
+                    btn.addEventListener('click', () => {
+                        this.goToSlide(index);
+                    });
+                });
+            }
+
+            goToSlide(index) {
+                this.currentSlide = index;
+                this.updateSlider();
+                this.updateNavigation();
+            }
+
+            nextSlide() {
+                this.currentSlide = (this.currentSlide + 1) % this.totalSlides;
+                this.updateSlider();
+                this.updateNavigation();
+            }
+
+            prevSlide() {
+                this.currentSlide = (this.currentSlide - 1 + this.totalSlides) % this.totalSlides;
+                this.updateSlider();
+                this.updateNavigation();
+            }
+
+            updateSlider() {
+                const translateX = -this.currentSlide * 100;
+                this.slider.style.transform = `translateX(${translateX}%)`;
+            }
+
+            updateNavigation() {
+                this.navButtons.forEach((btn, index) => {
+                    btn.classList.toggle('bg-blue-600', index === this.currentSlide);
+                    btn.classList.toggle('bg-gray-300', index !== this.currentSlide);
+                });
+            }
+        }
+
+        // Initialize Testimonials Slider
+        const testimonialsSlider = new TestimonialsSlider();
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80; // Account for fixed navbar
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+
+                    // Close mobile menu if open
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+
+        // Back to top functionality
+        document.getElementById('back-to-top').addEventListener('click', function () {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Gallery lightbox functionality (simple version)
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', function () {
+                // Create modal elements
+                const modal = document.createElement('div');
+                modal.className = 'fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 transition-opacity duration-300 opacity-0';
+                modal.style.cursor = 'pointer';
+
+                const img = document.createElement('img');
+                img.src = this.src;
+                img.alt = this.alt;
+                img.className = 'max-w-full max-h-full rounded-2xl shadow-2xl transform scale-95 transition-transform duration-300';
+
+                modal.appendChild(img);
+                document.body.appendChild(modal);
+
+                // Animate open
+                setTimeout(() => {
+                    modal.classList.add('opacity-100');
+                    img.classList.add('scale-100');
+                    img.classList.remove('scale-95');
+                }, 10);
+
+                // Close modal with animation
+                function closeModal() {
+                    modal.classList.remove('opacity-100');
+                    img.classList.remove('scale-100');
+                    img.classList.add('scale-95');
+                    setTimeout(() => {
+                        if (document.body.contains(modal)) {
+                            document.body.removeChild(modal);
+                        }
+                        document.removeEventListener('keydown', escListener);
+                    }, 300);
+                }
+                modal.addEventListener('click', closeModal);
+
+                function escListener(e) {
+                    if (e.key === 'Escape') closeModal();
+                }
+                document.addEventListener('keydown', escListener);
+            });
+        });
+
+        // Active navigation highlight
+        window.addEventListener('scroll', function () {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-blue-600');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('text-blue-600');
+                }
+            });
+        });
+
+        // Performance optimization: Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in-up');
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('[data-aos]').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+
+</html>
